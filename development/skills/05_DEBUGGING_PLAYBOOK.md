@@ -2,7 +2,7 @@
 
 **Purpose:** Fast symptom-to-cause lookup and diagnostic queries for debugging offline sync anomalies, Postgres errors, missing journal notes, and auth/moderation blocks.
 
-**Confidence note:** verified against `SPLS.01.0.001` (`v1.0.0`) on 2026-11-18. Symptoms and SQL queries verified against `db-design-choices.md` and `db-schema/v1.0.0.sql`. The code wins (see 16).
+**Confidence note:** verified against `SPLS.01.0.001` (`v1.0.0`) on 2026-11-18. Symptoms and SQL queries verified against `design/db-design-choices.md` and `design/db-schema/v1.0.0.sql`. The code wins (see 16).
 
 ## Where the Logs and State Live
 

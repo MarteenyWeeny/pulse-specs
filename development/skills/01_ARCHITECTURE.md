@@ -12,7 +12,7 @@ Pulse is an **offline-first, community-driven audiophile listening journal and g
 
 | Component | Repository | Prefix | What It Owns | What It Must Never Own |
 |---|---|---|---|---|
-| **Specifications** | `pulse-specs/` | `SPLS` | Business logic (`business-logic-v1.1.md`), DB schemas (`db-schema/v1.0.0.sql`), git rules, environmental scanning, and `skills/` | Runtime application code or secrets |
+| **Specifications** | `pulse-specs/` | `SPLS` | Business logic (`analysis/business-logic-v1.1.md`), DB schemas (`design/db-schema/v1.0.0.sql`), git rules (`development/git-guidelines.md`), environmental scanning, and `development/skills/` | Runtime application code or secrets |
 | **Backend API** | `pulse-api/` | `BPLS` | Google Sign-In session verification, LWW push/pull sync arbitration, server-stamped attribution (`created_by`, `approved_by`, `issued_by`), $k \ge 5$ privacy gating, and Supabase service-role communication | Unvalidated client `created_by` or raw `id` values |
 | **Web Client** | `pulse-web/` | `WPLS` | Next.js web journal/discovery UI, local IndexedDB/SQLite cache, and mandatory RA 10173 regulatory compliance & data-rights pages | Direct service-role database credentials |
 | **Android Client** | `pulse-android/` | `APLS` | Offline-first Kotlin mobile app, local SQLite storage (`synchronized_at`), signal-chain rig builder, and journal drafting | Server-only `id` references or precise GPS coordinates |
@@ -34,14 +34,14 @@ Pulse is an **offline-first, community-driven audiophile listening journal and g
 
 - **Server `id` Never Travels**: `id bigint GENERATED ALWAYS AS IDENTITY` is for Postgres B-tree locality only. API payloads use `uuid` and `*_uuid` exclusively (see 07).
 - **No Raw GPS Coordinates**: Clients must resolve location to a coarse `coarse_city_code` before storing or syncing `local_spot_pin` rows (see 09).
-- **No Public Karma or Financial Rewards**: Never expose `active_hit_count` publicly or build leaderboards, point balances, or affiliate links (see `business-logic-v1.1.md`).
+- **No Public Karma or Financial Rewards**: Never expose `active_hit_count` publicly or build leaderboards, point balances, or affiliate links (see `analysis/business-logic-v1.1.md`).
 
 ## Decision Records
 
 ### Decision: Offline-first UUID-native sync with server-only surrogate `id` (2026-11-18, Pulse Team)
 **Status:** accepted
 **Context:** Hobbyists log listening notes during commutes or at meetups with spotty connectivity, requiring offline creation without central ID coordination.
-**Choice:** Every table pairs a server-only `id bigint GENERATED ALWAYS AS IDENTITY` with a globally unique `uuid` and un-constrained `*_uuid` foreign keys on the server (see `db-design-choices.md`).
+**Choice:** Every table pairs a server-only `id bigint GENERATED ALWAYS AS IDENTITY` with a globally unique `uuid` and un-constrained `*_uuid` foreign keys on the server (see `design/db-design-choices.md`).
 **Alternatives:** Auto-increment integer FKs (breaks offline creation) or UUID-only primary key without `id` (causes B-tree page splits and loses arrival order).
 **Consequences:** Clients can create and link rows offline and sync in any order, at the cost of maintaining two unique indexes per server table and handling potential orphans on read.
 

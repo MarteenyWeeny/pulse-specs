@@ -2,19 +2,19 @@
 
 **Purpose:** Maturity-based branching workflow (`main` → `beta` → `release`), cross-repository release order, and weekly tag derivation rules for `WPLS`, `BPLS`, `APLS`, and `SPLS`.
 
-**Confidence note:** verified against `SPLS.01.0.001` (`v1.0.0`) on 2026-11-18. Directly mirrors `pulse-specs/git-guidelines.md` Part 2. The code wins (see 16).
+**Confidence note:** verified against `SPLS.01.0.001` (`v1.0.0`) on 2026-11-18. Directly mirrors `pulse-specs/development/git-guidelines.md` Part 2. The code wins (see 16).
 
 ## Release Order Across Repositories
 
 Always promote and deploy changes in this exact order so schema and API contracts exist before clients depend on them:
 
-1. **`pulse-specs` (`SPLS`)** — Merge updated business logic and idempotent SQL migration (`pulse-specs/db-schema/v1.0.x.sql`).
+1. **`pulse-specs` (`SPLS`)** — Merge updated business logic and idempotent SQL migration (`pulse-specs/design/db-schema/v1.0.x.sql`).
 2. **Supabase PostgreSQL Database** — Apply the idempotent forward migration (`v1.0.x.sql`) in a transaction (`BEGIN; ... COMMIT;`).
 3. **`pulse-api` (`BPLS`)** — Deploy backend API supporting both the new columns and older client payloads.
 4. **`pulse-web` (`WPLS`) & `pulse-android` (`APLS`)** — Publish web and Android client builds.
 - *Miss →* Deploying `pulse-android` or `pulse-web` before `v1.0.x.sql` and `pulse-api` causes client pushes of new columns to be dropped or fail on the server (see 04 #1).
 
-## Maturity-Based Branching Model (`pulse-specs/git-guidelines.md`)
+## Maturity-Based Branching Model (`pulse-specs/development/git-guidelines.md`)
 
 `main` → `beta` → `release` → production
 
@@ -35,7 +35,7 @@ Format: `<prefix>.0X.Y.00Z` (never normalize zero-padding: `WPLS.01.0.001`, neve
 | `pulse-android` | `APLS` | `APLS.01.0.001` |
 | `pulse-specs` | `SPLS` | `SPLS.01.0.001` |
 
-### Six Weekly Tagging Rules (`pulse-specs/git-guidelines.md` §Release Tags)
+### Six Weekly Tagging Rules (`pulse-specs/development/git-guidelines.md` §Release Tags)
 
 1. **Start at the first commit's ISO week**: `001` anchors to the ISO week (Monday–Sunday) of the repository's very first commit.
 2. **No commits, no tag**: Skip any ISO week with zero commits; do not consume a `00Z` build number for empty weeks.
@@ -48,5 +48,5 @@ Format: `<prefix>.0X.Y.00Z` (never normalize zero-padding: `WPLS.01.0.001`, neve
 
 - [ ] No AI agent appears as commit/tag/PR author (`git log` check).
 - [ ] Every commit message on the branch matches `scope: Imperative summary` ($\le 50$ chars).
-- [ ] Forward SQL migrations in `pulse-specs/db-schema/` run idempotently twice in a row with zero errors.
-- [ ] Release tag table at the bottom of `pulse-specs/git-guidelines.md` is updated once the weekly tag is cut.
+- [ ] Forward SQL migrations in `pulse-specs/design/db-schema/` run idempotently twice in a row with zero errors.
+- [ ] Release tag table at the bottom of `pulse-specs/development/git-guidelines.md` is updated once the weekly tag is cut.

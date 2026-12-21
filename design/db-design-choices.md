@@ -333,11 +333,11 @@ ALTER TABLE note ADD COLUMN workspace_uuid TEXT;
 CREATE INDEX IF NOT EXISTS idx_note_workspace ON note (workspace_uuid);
 ```
 
-### Versioning scheme (`pulse-specs/db-schema/`)
+### Versioning scheme (`pulse-specs/design/db-schema/`)
 
-Schema files in `pulse-specs/db-schema/` follow a strict three-part semantic version (`vMAJOR.MINOR.PATCH.sql`):
+Schema files in `pulse-specs/design/db-schema/` follow a strict three-part semantic version (`vMAJOR.MINOR.PATCH.sql`):
 
-- **Initial MVP baseline (`v1.0.0.sql`)**: The idempotent MVP schema compatible with the target Supabase PostgreSQL DB service (`pulse-specs/db-schema/v1.0.0.sql`).
+- **Initial MVP baseline (`v1.0.0.sql`)**: The idempotent MVP schema compatible with the target Supabase PostgreSQL DB service (`pulse-specs/design/db-schema/v1.0.0.sql`).
 - **Forward migrations (`v1.0.0 --> v1.0.1 --> v1.0.2` and so on)**: Increment the **PATCH** version whenever a developer or AI agent adds or alters tables, columns, or indexes via an idempotent forward migration script.
 - **Full SQL snapshots (`v1.0.0 --> v1.1.0 --> v1.2.0` and so on)**: Increment the **MINOR** version (and reset PATCH to `0`) whenever a developer exports a full SQL schema snapshot from Supabase to local.
 

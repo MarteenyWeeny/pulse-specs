@@ -2,7 +2,7 @@
 
 **Purpose:** Threat model, authentication, authorization layers, RA 10173 Data Privacy Act solution layers, and security review checklist for the Pulse ecosystem.
 
-**Confidence note:** verified against `SPLS.01.0.001` (`v1.0.0`) on 2026-11-18. Directly implements the Required Solution Layers in `pulse-specs/business-logic-v1.1.md`. The code wins (see 16).
+**Confidence note:** verified against `SPLS.01.0.001` (`v1.0.0`) on 2026-11-18. Directly implements the Required Solution Layers in `pulse-specs/analysis/business-logic-v1.1.md`. The code wins (see 16).
 
 ## Threat Model & Primary Assets
 
@@ -26,7 +26,7 @@
 
 ## Required Solution Layers (RA 10173 Compliance Checklist)
 
-Every feature PR must preserve these six guarantees from `pulse-specs/business-logic-v1.1.md`:
+Every feature PR must preserve these six guarantees from `pulse-specs/analysis/business-logic-v1.1.md`:
 
 - [ ] **Location Protection**: No table, log, or API payload accepts or stores latitude/longitude coordinates. Only `coarse_city_code` is persisted.
 - [ ] **Retention Limits**: `local_spot_pin` requires `expires_at` ($\le 14$ days from creation). Soft-deleted tombstones (`archived_at IS NOT NULL`) are eligible for hard purge after 90 days.

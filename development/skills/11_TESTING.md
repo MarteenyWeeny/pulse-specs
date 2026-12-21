@@ -6,12 +6,12 @@
 
 ## Current Coverage Reality
 
-- **`pulse-specs`**: Schema (`db-schema/v1.0.0.sql`), business logic (`business-logic-v1.1.md`), and environmental scan (`planning/sense-making.md`) are specified.
+- **`pulse-specs`**: Schema (`design/db-schema/v1.0.0.sql`), business logic (`analysis/business-logic-v1.1.md`), and environmental scan (`planning/sense-making.md`) are specified.
 - **`pulse-api`, `pulse-web`, `pulse-android`**: Repositories currently contain `AGENTS.md` baselines awaiting MVP implementation. Zero automated unit/integration tests run yet.
 
 ## What Must Be Automated When Code Lands
 
-1. **Schema Idempotency Test (`pulse-specs/db-schema/v1.0.0.sql`)**:
+1. **Schema Idempotency Test (`pulse-specs/design/db-schema/v1.0.0.sql`)**:
    - Execute `v1.0.0.sql` twice consecutively against a clean Postgres instance. Both runs must exit with `0` errors.
 2. **LWW Sync & Conflict Matrix (`pulse-api`)**:
    - Newer `updated_at` overwrites older server row.

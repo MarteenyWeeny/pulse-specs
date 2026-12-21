@@ -7,7 +7,7 @@
 ## Comment Philosophy: Write the *Why* at the Line
 
 - Explain **why** a guard, tie-breaker, or filter exists and **what breaks** if someone removes it. Never restate what the syntax already says.
-- Good example (from `pulse-specs/db-design-choices.md` §6):
+- Good example (from `pulse-specs/design/db-design-choices.md` §6):
   ```sql
   -- SQLite timestamps have one-second precision, so an edit and a delete in the
   -- same second share a stamp; let the delete win a same-second tie.
@@ -18,7 +18,7 @@
 ## Naming & Schema Mirroring Rules
 
 1. **Exact Table and Column Parity**:
-   - SQLite tables in `pulse-android`, client models in `pulse-web`, and PostgreSQL tables in `pulse-specs/db-schema/v1.0.0.sql` must use the **exact same `snake_case` table and column names** (`listening_note`, `primary_transducer_uuid`, `updated_at`, `archived_at`).
+   - SQLite tables in `pulse-android`, client models in `pulse-web`, and PostgreSQL tables in `pulse-specs/design/db-schema/v1.0.0.sql` must use the **exact same `snake_case` table and column names** (`listening_note`, `primary_transducer_uuid`, `updated_at`, `archived_at`).
    - *Reason:* Generic sync mappers map fields by column name. Renaming `archived_at` to `isDeleted` on a client breaks tombstone propagation (see 04 #1).
 2. **Closed Vocabularies**:
    - Mirror PostgreSQL `ENUM` values (`user_level_enum`, `gear_category_enum`, `budget_tier_enum`, `chain_slot_enum`, `synergy_verdict_enum`, `guideline_hit_severity_enum`) identically in TypeScript (`pulse-web`/`pulse-api`) and Kotlin (`pulse-android`).
@@ -41,7 +41,7 @@
 | Using `synchronized_at < updated_at` for dirty checks | Breaks on ISO-8601 string formatting differences (`Z` vs `+00:00`) | Use `synchronized_at IS NULL OR synchronized_at <> updated_at` |
 | Exposing `helpful_count` directly from `listening_note` | Violates the $k \ge 5$ aggregation threshold in Required Solution Layers | Query `v_public_listening_note` (`visible_helpful_count`) or gate in API serializer |
 
-## Commit Conventions (`pulse-specs/git-guidelines.md`)
+## Commit Conventions (`pulse-specs/development/git-guidelines.md`)
 
 1. **Format**: `scope: Imperative summary` (Line 1 **must be $\le 50$ characters**, sentence case, no trailing period).
    - *Miss →* Commit hooks and release changelog parsers reject messages over 50 chars or written in past tense (`Added` instead of `Add`).
@@ -50,4 +50,4 @@
    - Approved features: `auth`, `sync`, `security`, `backup`, `restore`, `gear`, `chains`, `journal`, `discover`, `spots`, `moderation`, `compliance`, `analytics`.
    - Spec-kind scopes (in `pulse-specs`): `requirements`, `design`, `schema`, `contracts`.
 3. **Exclusion of AI Agent**:
-   - Never add any AI agent as author or `Co-authored-by` of any commits, tags, releases, or PRs (`pulse-specs/git-guidelines.md` §Part 1).
+   - Never add any AI agent as author or `Co-authored-by` of any commits, tags, releases, or PRs (`pulse-specs/development/git-guidelines.md` §Part 1).

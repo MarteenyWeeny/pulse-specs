@@ -1,6 +1,6 @@
 # 07 — Database
 
-**Purpose:** Reference for the Pulse offline-first database architecture (`pulse-specs/db-design-choices.md`) and the Supabase PostgreSQL schema (`pulse-specs/db-schema/v1.0.0.sql`). Read before writing any SQL query or migration.
+**Purpose:** Reference for the Pulse offline-first database architecture (`pulse-specs/design/db-design-choices.md`) and the Supabase PostgreSQL schema (`pulse-specs/design/db-schema/v1.0.0.sql`). Read before writing any SQL query or migration.
 
 **Confidence note:** verified against `SPLS.01.0.001` (`v1.0.0`) on 2026-11-18. The code wins (see 16).
 
@@ -13,7 +13,7 @@
    - All relationships store the parent's `uuid` (e.g., `chain_uuid`, `primary_transducer_uuid`, `paired_dac_amp_uuid`).
    - Server tables **intentionally omit `REFERENCES` constraints** so out-of-order child sync batches never fail (see 06 #2). Every `*_uuid` column used in scoped pulls or joins is indexed with `CREATE INDEX IF NOT EXISTS`.
 
-## Table Map (`pulse-specs/db-schema/v1.0.0.sql`)
+## Table Map (`pulse-specs/design/db-schema/v1.0.0.sql`)
 
 | Table / View | Domain Owner | Natural Key (Live Rows `WHERE archived_at IS NULL`) | Key Foreign UUIDs |
 |---|---|---|---|
@@ -41,7 +41,7 @@
   - Client dirty predicate: `synchronized_at IS NULL OR synchronized_at <> updated_at`.
   - Server LWW predicate: `WHERE table.updated_at < EXCLUDED.updated_at OR (EXCLUDED.archived_at IS NOT NULL AND table.archived_at IS NULL AND table.updated_at <= EXCLUDED.updated_at)`.
 
-## Schema Migration & Versioning Strategy (`pulse-specs/db-design-choices.md` §9)
+## Schema Migration & Versioning Strategy (`pulse-specs/design/db-design-choices.md` §9)
 
 - **Forward migrations (`v1.0.0 --> v1.0.1 --> v1.0.2`)**: Bump the **PATCH** number when a developer or AI agent adds or alters tables/columns. Every script must be idempotent (`CREATE TABLE IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`).
 - **Full SQL snapshots (`v1.0.0 --> v1.1.0 --> v1.2.0`)**: Bump the **MINOR** number (and reset PATCH to `0`) when exporting a complete schema snapshot from Supabase to local.

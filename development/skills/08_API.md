@@ -2,7 +2,7 @@
 
 **Purpose:** Contract conventions, response envelope, route inventory with role gating, sync payload rules, and common pitfalls for `pulse-api`.
 
-**Confidence note:** verified against `SPLS.01.0.001` (`v1.0.0`) on 2026-11-18. Route contracts derived from `pulse-specs/business-logic-v1.1.md` and `pulse-specs/db-design-choices.md`. The code wins (see 16).
+**Confidence note:** verified against `SPLS.01.0.001` (`v1.0.0`) on 2026-11-18. Route contracts derived from `pulse-specs/analysis/business-logic-v1.1.md` and `pulse-specs/design/db-design-choices.md`. The code wins (see 16).
 
 ## Standard Response Envelope
 
@@ -36,7 +36,7 @@ On error (`ok: false`):
 
 ## MVP Route Inventory & Access Levels
 
-Access letters map to `pulse-specs/business-logic-v1.1.md` (`A` = System Admin, `B` = Admin, `C` = Moderator, `D` = Contributor, `E` = Guest):
+Access letters map to `pulse-specs/analysis/business-logic-v1.1.md` (`A` = System Admin, `B` = Admin, `C` = Moderator, `D` = Contributor, `E` = Guest):
 
 | Method & Route | Access | Purpose |
 |---|---|---|
@@ -57,7 +57,7 @@ Access letters map to `pulse-specs/business-logic-v1.1.md` (`A` = System Admin, 
 
 ## How to Add or Modify an Endpoint
 
-1. Verify the required user level (`A`–`E`) in `pulse-specs/business-logic-v1.1.md`.
+1. Verify the required user level (`A`–`E`) in `pulse-specs/analysis/business-logic-v1.1.md`.
 2. Validate request payloads with strict schema validators:
    - Reject any payload containing `id` or `synchronized_at` (or strip them before DB binding).
    - Reject any `local_spot_pin` payload containing raw decimal coordinates (`lat`/`lng`); accept only validated `coarse_city_code` strings.
